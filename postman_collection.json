@@ -1,0 +1,117 @@
+{
+  "info": {
+    "_postman_id": "a3d7d6a0-3api-4f9b-9d5e-2026homework",
+    "name": "Uy vazifa - 3 ta ochiq API",
+    "description": "Kalit talab qilmaydigan 3 ta ochiq API. Har bir request uchun avtomatik status va javob maydoni testlari mavjud.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. JSONPlaceholder - Todo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/todos/1",
+          "protocol": "https",
+          "host": ["jsonplaceholder", "typicode", "com"],
+          "path": ["todos", "1"]
+        },
+        "description": "Test API. Javobdan olinadigan maydon: title"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status kodi 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const data = pm.response.json();",
+              "pm.test('Javobda title maydoni bor', function () {",
+              "    pm.expect(data).to.have.property('title');",
+              "    pm.expect(data.title).to.be.a('string');",
+              "});",
+              "console.log('title:', data.title);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. GitHub - Octocat user",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key": "Accept", "value": "application/vnd.github+json"}
+        ],
+        "url": {
+          "raw": "https://api.github.com/users/octocat",
+          "protocol": "https",
+          "host": ["api", "github", "com"],
+          "path": ["users", "octocat"]
+        },
+        "description": "GitHub public REST API. Javobdan olinadigan maydon: login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status kodi 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const data = pm.response.json();",
+              "pm.test('Javobda login maydoni bor', function () {",
+              "    pm.expect(data).to.have.property('login');",
+              "    pm.expect(data.login).to.eql('octocat');",
+              "});",
+              "console.log('login:', data.login);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Open-Meteo - Toshkent ob-havosi",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.open-meteo.com/v1/forecast?latitude=41.2995&longitude=69.2401&current=temperature_2m",
+          "protocol": "https",
+          "host": ["api", "open-meteo", "com"],
+          "path": ["v1", "forecast"],
+          "query": [
+            {"key": "latitude", "value": "41.2995"},
+            {"key": "longitude", "value": "69.2401"},
+            {"key": "current", "value": "temperature_2m"}
+          ]
+        },
+        "description": "Open-Meteo public weather API. Toshkent koordinatalari. Javobdan olinadigan maydon: current.temperature_2m"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status kodi 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const data = pm.response.json();",
+              "pm.test('Javobda current.temperature_2m maydoni bor', function () {",
+              "    pm.expect(data).to.have.property('current');",
+              "    pm.expect(data.current).to.have.property('temperature_2m');",
+              "    pm.expect(data.current.temperature_2m).to.be.a('number');",
+              "});",
+              "console.log('temperature_2m:', data.current.temperature_2m);"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
